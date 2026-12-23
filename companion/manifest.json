@@ -1,0 +1,28 @@
+{
+	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+	"type": "connection",
+	"id": "seraphim",
+	"name": "seraphim",
+	"shortname": "seraphim",
+	"description": "Runs the show in Seraphim: blackouts, timers, messages, Preview and Live, and the soundboard",
+	"version": "0.0.0",
+	"license": "MIT",
+	"repository": "git+https://github.com/Arty2/companion-module-seraphim.git",
+	"bugs": "https://github.com/Arty2/companion-module-seraphim/issues",
+	"maintainers": [
+		{
+			"name": "Heracles Papatheodorou",
+			"github": "Arty2"
+		}
+	],
+	"runtime": {
+		"type": "node26",
+		"api": "nodejs-ipc",
+		"apiVersion": "0.0.0",
+		"entrypoint": "../dist/main.js"
+	},
+	"legacyIds": [],
+	"manufacturer": "Heracles Papatheodorou",
+	"products": ["Seraphim"],
+	"keywords": ["Timer", "Projector", "Soundboard", "Display"]
+}

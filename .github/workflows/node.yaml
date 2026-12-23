@@ -1,0 +1,54 @@
+name: Node CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Types, lint and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.x
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn package
+      - run: yarn tsc -p tsconfig.json
+      - run: yarn lint
+      - run: yarn test
+
+  seraphim:
+    name: Against Seraphim's server
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Arty2/seraphim
+          # v0.5.5
+          ref: 0426ced1cc14522cf0b7f86cfa3cb3ef8e1af139
+          path: seraphim
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.x
+      - run: cargo build -p seraphim-remote --example demo --locked
+        working-directory: seraphim
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn test
+        env:
+          SERAPHIM_DEMO: ${{ github.workspace }}/seraphim/target/debug/examples/demo
+          SERAPHIM_VECTORS: ${{ github.workspace }}/seraphim/crates/seraphim-remote/web/vectors.json
