@@ -8,7 +8,7 @@ messages, Preview and Live, and the soundboard, with buttons that light by what 
 was written against, or later, and a Companion that takes modules of API 2.1.
 
 > **Early.** It is tested against Seraphim's own server code and inside Companion, on Linux. It has not been tried with
-> the Seraphim app on Windows yet. Media, masks, patterns and presets are still to come.
+> the Seraphim app on Windows yet. [PLAN.md](PLAN.md) has what is left.
 
 ## Try it
 
